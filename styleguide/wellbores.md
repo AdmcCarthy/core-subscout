@@ -2,7 +2,7 @@
 
 Point symbols for wells and installations on maps. Vocabulary and meaning follow the **Sodir Geostandard v22.00 (2022), sections 3.4 and 3.5**
 (<https://www.sodir.no/globalassets/2-force/2022/dokumenter/geostandard-ekstern.pdf>). The shapes are redrawn for SubScout, not copied.
-The data is `src/subscout/tokens/symbols.toml`; `uv run subscout symbols` generates `runtime/js/symbols.js` data and JSON; the review sheet
+The data is `src/subscout/tokens/symbols.toml`; `uv run python -m subscout symbols` generates `runtime/js/symbols.js` data and JSON; the review sheet
 is `site/symbols/` (every symbol beside the standard's wording). Choropleths and other map forms are in [maps.md](maps.md).
 
 ## Rules

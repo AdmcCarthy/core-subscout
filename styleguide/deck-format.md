@@ -29,7 +29,7 @@ basin-deck/
 └── data/
 ```
 
-Build it with `uv run subscout build basin-deck --out _site`, and check it with `uv run subscout fit _site`.
+Build it with `uv run python -m subscout build basin-deck --out _site`, and check it with `uv run python -m subscout fit _site`.
 `--mode deck` on the command line overrides the front matter.
 
 The Markdown is the story format unchanged: front matter, `::: step` blocks, `chart` and `table` blocks, `use:` to
@@ -162,14 +162,14 @@ are; it does not unfold.
 
 ## The fit gate
 
-`uv run subscout fit _site` serves the built deck, visits every slide at 1366×768, 1600×900 and 1920×1080 and
+`uv run python -m subscout fit _site` serves the built deck, visits every slide at 1366×768, 1600×900 and 1920×1080 and
 fails on text that overflows, a page that scrolls, a figure that did not draw or is larger than its box, or a
 console error. `--size`, `--pages`, `--slides` and `--dark` narrow or change the run; `--shots <folder>` keeps a
 screenshot of every slide visited. It needs Playwright among the development dependencies.
 
 ## A hub over several decks
 
-Several decks that are one piece of work can share one landing page. `uv run subscout hub hub.yaml --out _hub`
+Several decks that are one piece of work can share one landing page. `uv run python -m subscout hub hub.yaml --out _hub`
 reads the decks named in `hub.yaml`, each already built, and writes a site of its own: `index.html`, and a copy
 of each deck under its key, whose own landing page is replaced by a redirect to the hub.
 

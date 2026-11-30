@@ -52,3 +52,9 @@ ignore = ["E741"]
 "scripts/perf.py" = ["E501"]  # embedded JavaScript
 "tests/test_build.py" = ["E501"]  # inline story fixtures
 "tests/test_modes.py" = ["E501"]  # inline story fixtures
+
+[tool.uv]
+# Managed computers (kit-overlook-operations-center docs/MANAGED_COMPUTER.md): copy from the cache, trust the Windows certificate store, uv-managed Python.
+link-mode = "copy"
+system-certs = true
+python-preference = "managed"

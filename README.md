@@ -18,8 +18,8 @@ The look, colour logic, chart defaults, number tracing and truth checks are shar
 each new dataset comes out in the same house style. Stories are published on GitHub Pages.
 
 ```bash
-uv run subscout build my-story --out _site   # the mode is `mode:` in the front matter; a story by default
-uv run subscout fit _site                    # deck mode: every slide holds on one screen
+uv run python -m subscout build my-story --out _site   # the mode is `mode:` in the front matter; a story by default
+uv run python -m subscout fit _site                    # deck mode: every slide holds on one screen
 ```
 
 The formats are set out in [styleguide/story-format.md](styleguide/story-format.md) and
@@ -43,9 +43,9 @@ To add a colour you only add an anchor (hue and chroma). The new colour gets the
 contrast checks automatically.
 
 ```bash
-uv run subscout tokens   # regenerate src/subscout/runtime/css/tokens.{css,json}
-uv run subscout audit    # contrast and colour-vision-deficiency report
-uv run pytest
+uv run python -m subscout tokens   # regenerate src/subscout/runtime/css/tokens.{css,json}
+uv run python -m subscout audit    # contrast and colour-vision-deficiency report
+uv run python -m pytest
 ```
 
 Data palettes use the "context in grey, story in colour" approach, plus:
@@ -71,7 +71,7 @@ Well, wellbore and installation symbols after the [Sodir Geostandard](https://ww
 data in [`symbols.toml`](src/subscout/tokens/symbols.toml), review sheet at `site/symbols/`.
 
 ```bash
-uv run subscout symbols   # regenerate src/subscout/runtime/js/symbols-data.js and symbols.json
+uv run python -m subscout symbols   # regenerate src/subscout/runtime/js/symbols-data.js and symbols.json
 ```
 
 ## Credits

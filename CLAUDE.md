@@ -24,10 +24,10 @@ Write for an informed reader.
   templates (`templates/story.html.j2`, `templates/deck/`), page script (`runtime/js/story-page.js`, `deck.js`) and
   style (`runtime/css/story.css`, `deck.css`). A new mode is a new module registered in `modes/__init__.py`.
 - A rule that binds every figure (truth gate, source, confidence) goes in `build.py`, never in one mode.
-- Deck mode's gate is `uv run subscout fit <site>` (`src/subscout/fit.py`): no slide scrolls, no text overflows,
+- Deck mode's gate is `uv run python -m subscout fit <site>` (`src/subscout/fit.py`): no slide scrolls, no text overflows,
   every figure draws, at three desktop sizes. Deck mode is desktop only. Arcs, registers, the header band, export
   pages and the readability gate belong to story mode.
-- `uv run subscout hub hub.yaml --out _hub` (`src/subscout/hub.py`) writes one landing page over several built decks and
+- `uv run python -m subscout hub hub.yaml --out _hub` (`src/subscout/hub.py`) writes one landing page over several built decks and
   replaces their own; it reads only built pages. Its format is in `styleguide/deck-format.md`.
 - Keep one small example of each mode in `examples/` (`demo` is the story, `deck` the deck, on the same data).
 - **EDA notebooks are a third format**, documented in `styleguide/eda-notebooks.md` and chosen by purpose like the other two: an
@@ -70,7 +70,7 @@ Write for an informed reader.
   mørketid by night: deep blue-grey, never black) **with the horizon motif**. Surfaces live in
   `[surfaces]` in colour.toml (`data-surface`); every option is contrast-tested. The horizon motif is
   decorative and stays outside plot areas.
-- After editing colour.toml: `uv run subscout tokens && uv run subscout audit && uv run pytest`.
+- After editing colour.toml: `uv run python -m subscout tokens && uv run python -m subscout audit && uv run python -m pytest`.
   Generated `runtime/css/tokens.*` are committed; CI fails if they are stale.
 
 ## Charts and motion
@@ -82,7 +82,7 @@ Write for an informed reader.
   `prefers-reduced-motion`. The Read and Present views of a story drive the same state sequence.
 
 ## Engineering
-- Python ≥3.12 via uv. `uv run pytest`, `uv run ruff check . && uv run ruff format .`
+- Python ≥3.12 via uv. `uv run python -m pytest`, `uv run python -m ruff check . && uv run python -m ruff format .`
 - Browser runtime is plain ES modules + CSS, no Node build. D3 from cdnjs with exact pinned versions.
 - Theme attribute: `data-colour-scheme="light|dark"` on `<html>`, falling back to system preference.
   Type pairing: `data-type="ledger|survey|core"` (also works on containers).
@@ -100,7 +100,7 @@ Write for an informed reader.
 - Visual check before calling a page done: `uv run python scripts/build_pages.py && uv run python
   scripts/snapshot.py _site _snapshots [path]` then look at the screenshots; 0 console errors required.
 - Symbols (`styleguide/wellbores.md`): well, wellbore and installation symbols after the Sodir Geostandard 3.4 and
-  3.5, redrawn. Source of truth `src/subscout/tokens/symbols.toml`; after editing it run `uv run subscout symbols`
+  3.5, redrawn. Source of truth `src/subscout/tokens/symbols.toml`; after editing it run `uv run python -m subscout symbols`
   (generated `runtime/js/symbols-data.js` and `symbols.json` are committed, CI fails if stale). Shape carries meaning,
   never colour; wells are composed from layers (base, fluid, technical status, function), not listed one by one.
   Review sheet at `site/symbols/`; `uv run python scripts/symbols_check.py _site` after `scripts/build_pages.py`.
